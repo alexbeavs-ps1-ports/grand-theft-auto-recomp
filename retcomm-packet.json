@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "grand-theft-auto-psx",
+  "name": "Grand Theft Auto",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "grand-theft-auto-recomp",
+  "rom_identity": {
+    "crc32": [
+      "37532070"
+    ],
+    "md5": [
+      "ec46c789e9db39d1b47f8e2633154a61"
+    ],
+    "sha1": [
+      "41eb01a659b69d806d9a592b35cf82a4e2907d44"
+    ],
+    "disc_serials": [
+      "SLES-00032"
+    ],
+    "sizes": [
+      93873024
+    ],
+    "filenames": [
+      "Grand Theft Auto (Europe) (En,Fr,De,It).cue",
+      "Grand Theft Auto (Europe) (En,Fr,De,It) (Track 1).bin"
+    ],
+    "track_counts": [
+      11
+    ],
+    "disc_fps": [
+      "d4260c8638d0cc5262f3aae563d8527b24d8d19a7cebcf30b563e141d80d5522"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH5552.BIN",
+    "profile": "SCPH5552",
+    "crc32": [
+      "d786f0b9"
+    ],
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "sha1": [
+      "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+    ],
+    "sha256": [
+      "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH5552.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/grand-theft-auto-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "grand-theft-auto-*-windows-x64.zip",
+      "linux-x64": "grand-theft-auto-*-linux-x64.zip",
+      "macos-arm64": "grand-theft-auto-*-macos-arm64.zip",
+      "macos-x64": "grand-theft-auto-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "grand_theft_auto.exe",
+    "linux": "grand_theft_auto",
+    "macos": "grand_theft_auto"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/grand-theft-auto-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
